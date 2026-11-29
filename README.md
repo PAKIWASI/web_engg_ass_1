@@ -14,7 +14,7 @@
 
 **Live app:** CAN ONLY RUN LOCALLY DUE TO BACKEND
 
-**GitHub repository:** 
+**GitHub repository:** [PAKIWASI/web_engg_ass_1](https://github.com/PAKIWASI/web_engg_ass_1)
 
 Assignment 1 was a browser-only helpdesk. This version keeps the same problem, the same records (tickets, comments, status history) and the same dark look, and adds a PHP server with a SQLite database, real login, JSON endpoints and `fetch` calls from the browser.
 
