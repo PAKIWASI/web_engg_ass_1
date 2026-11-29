@@ -319,3 +319,93 @@ ul.log li {
     transition: width 0.3s;
   }
 }
+
+/* Added for the server version */
+
+/* Logged-in user in the top bar */
+.user {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: #8c94a3;
+  font-size: 0.9rem;
+}
+
+.user strong {
+  color: #e6e8ec;
+}
+
+.user form {
+  margin: 0;
+}
+
+/* Login page */
+.login {
+  max-width: 380px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+input[type="password"] {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  background: #0f1115;
+  border: 1px solid #2a2f3a;
+  border-radius: 6px;
+}
+
+/* Form extras */
+form button[hidden] {
+  display: none;
+}
+
+#f-cancel {
+  margin-top: 0.5rem;
+  margin-left: 0.4rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+button.danger {
+  color: #eb6f6f;
+  border-color: #eb6f6f;
+}
+
+/* Messages above the list */
+.count.err { color: #eb6f6f; }
+.count.ok  { color: #6fcf97; }
+
+.empty.error {
+  border-color: #eb6f6f;
+  color: #eb6f6f;
+}
+
+.empty.error p {
+  margin: 0 0 0.75rem;
+}
+
+/* "Compact cards" choice (saved in the browser) */
+.pref {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+}
+
+.pref input {
+  accent-color: #6ea8fe;
+}
+
+.grid.compact .card {
+  gap: 0.35rem;
+  padding: 0.7rem 1rem;
+}
+
+.grid.compact .desc,
+.grid.compact .stages {
+  display: none;
+}
