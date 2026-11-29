@@ -1,0 +1,2 @@
+# Local database files are created by the seed script
+database/*.sqlite
