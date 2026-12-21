@@ -1,2 +1,9 @@
 # Local database files are created by the seed script
 database/*.sqlite
+
+# MERN app dependencies, builds, env secrets, and local MongoDB data
+mern/**/node_modules/
+mern/client/dist/
+mern/**/.env
+mern/**/.env.local
+mern/server/data/

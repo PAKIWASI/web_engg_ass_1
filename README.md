@@ -1,5 +1,8 @@
 # IT Helpdesk Ticket Tracker
 
+> **Assignment 3 (Full-Stack MERN) is now available in [`mern/`](mern/README.md).**  
+> Assignment 2 (PHP, SQLite, JSON, Fetch) is preserved below and tagged as `assignment-2` in git.
+
 **Assignment 2: Server-side persistence (PHP, SQLite, JSON, Fetch)**
 
 **Name:** Wasi Ullah
