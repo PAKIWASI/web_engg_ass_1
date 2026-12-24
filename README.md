@@ -12,7 +12,7 @@
 
 **Assigned rule:** A ticket must be assigned before it moves on, statuses only move forward, and closed tickets can't be reopened or reassigned. These rules are now enforced on the **server**, not only in the browser.
 
-**Live app:** CAN ONLY RUN LOCALLY DUE TO BACKEND
+**Live app:** [Helpdesk Assignment 2 (alwaysdata PHP)](https://wasi.alwaysdata.net/helpdesk-a2/)
 
 **GitHub repository:** [PAKIWASI/web_engg_ass_1](https://github.com/PAKIWASI/web_engg_ass_1)
 
