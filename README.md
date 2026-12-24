@@ -58,9 +58,19 @@ php tests/run_tests.php
 
 The script starts its own server on port 8099 with a temporary database (your real data is not touched), sends real HTTP requests and prints PASS or FAIL for each check. It needs no extra libraries. Expected last line: `36 passed, 0 failed`.
 
-### Deploying
+### Deploying (alwaysdata PHP + SQLite)
 
-GitHub Pages can only host static files, so it can't run this version. Use any PHP host. Point the web root at `public/`, keep `includes/` and `database/` outside it, run `php database/seed.php` once, and make sure the `database/` folder is writable by PHP (SQLite needs to write the file and a temporary journal beside it).
+GitHub Pages only hosts static files, so it cannot run PHP or SQLite. You can host the entire Assignment 2 app directly on **alwaysdata** as a single PHP 8 site (no Netlify needed):
+
+```bash
+git clone -b assignment-2 https://github.com/PAKIWASI/web_engg_ass_1.git helpdesk-a2
+cd helpdesk-a2
+php database/seed.php
+chmod 775 database
+chmod 664 database/helpdesk.sqlite
+```
+
+In the alwaysdata admin panel (**Web → Sites → Add a site**), set **Type = PHP** and **Root directory = `/home/<account>/helpdesk-a2/public`** so `includes/` and `database/` remain outside the web root. SQLite needs write permission on both `database/` and `database/helpdesk.sqlite` for its journal file.
 
 ## What changed from Assignment 1
 
@@ -205,7 +215,6 @@ All new screenshots are in `screenshots-a2/`. The Assignment 1 screenshots are s
 - `tests/run_tests.php`: automated tests
 - `screenshots/`: Assignment 1 screenshots and wireframe
 - `screenshots-a2/`: Assignment 2 screenshots
-- `Assignment-2-Report.docx`: the report with screenshots and outputs
 
 
 
