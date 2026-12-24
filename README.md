@@ -5,6 +5,7 @@
 **Section:** SE-15-B  
 **Assigned idea:** #33 IT Helpdesk Ticket Tracker  
 **Assigned rule:** A ticket must be assigned before it moves on, statuses only move forward, and closed tickets cannot be reopened or reassigned. Enforced on the **Express/MongoDB server**.  
+**Live app:** [Helpdesk Assignment 3 (Netlify + alwaysdata)](https://it-helpdesk-assignment.netlify.app)  
 **GitHub repository:** [PAKIWASI/web_engg_ass_1](https://github.com/PAKIWASI/web_engg_ass_1)
 
 ---
