@@ -10,6 +10,10 @@ import ticketRoutes from "./routes/tickets.js";
 export function createApp() {
   const app = express();
   const allowedOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+  const trustProxy = Number(process.env.TRUST_PROXY);
+  if (Number.isInteger(trustProxy) && trustProxy > 0) {
+    app.set("trust proxy", trustProxy);
+  }
 
   app.use(helmet());
   app.use(

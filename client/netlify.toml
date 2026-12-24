@@ -1,0 +1,22 @@
+# Netlify: builds and hosts the React frontend. Set Base directory = `client` and Branch = `assignment-3`.
+# Netlify proxies /api/* to the Express API on alwaysdata (via scripts/netlify-redirects.mjs),
+# keeping the HttpOnly JWT cookie same-origin with zero CORS issues.
+[build]
+  command = "npm run build && node scripts/netlify-redirects.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

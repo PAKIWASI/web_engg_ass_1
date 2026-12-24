@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import mongoose from "mongoose";
-import { MongoMemoryServer } from "mongodb-memory-server";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 let memoryServer = null;
@@ -10,8 +9,8 @@ let memoryServer = null;
 /**
  * Connects Mongoose to MongoDB.
  * - If `MONGODB_URI` is provided, connects directly to that MongoDB instance (e.g., Atlas).
- * - Otherwise, starts a zero-install local `mongodb-memory-server` instance.
- *   When `ephemeral` is false (default), data persists in `mern/server/data/db`.
+ * - Otherwise, dynamically loads `mongodb-memory-server` for zero-install local dev/tests.
+ *   When `ephemeral` is false (default), data persists in `server/data/db`.
  */
 export async function connectDb({ uri = process.env.MONGODB_URI, ephemeral = false } = {}) {
   if (mongoose.connection.readyState === 1) {
@@ -23,6 +22,7 @@ export async function connectDb({ uri = process.env.MONGODB_URI, ephemeral = fal
 
   if (!targetUri) {
     mode = "memory";
+    const { MongoMemoryServer } = await import("mongodb-memory-server");
     const options = {};
 
     if (!ephemeral) {
